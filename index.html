@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de excusas</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+    }
+    h1 { margin-bottom: 1rem; }
+    #excuse { font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem; }
+    button {
+      padding: .5rem 1rem;
+      border: none;
+      border-radius: .5rem;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>OMG! no vas a creerme pero...</h1>
+  <p id="excuse">Mi perro se comió la tarea.</p>
+  <button id="btn">Nueva excusa</button>
+
+  <script>
+    const who = ['El perro', 'Mi abuela', 'El cartero', 'Mi pájaro', 'Un pino de dos cabezas'];
+    const action = ['comió', 'rompió', 'aplastó', 'gritó a', 'orino sobre'];
+    const what = ['mi tarea', 'mi teléfono', 'el coche', 'mi sándwich', 'mi proyecto'];
+    const when = ['antes de clase', 'mientras dormía', 'durante el almuerzo', 'cuando hacía ejercicio', 'mientras rezaba'];
+
+    function generarExcusa() {
+      const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+      return `${rand(who)} ${rand(action)} ${rand(what)} ${rand(when)}.`;
+    }
+
+    const p = document.getElementById('excuse');
+    const btn = document.getElementById('btn');
+
+    function actualizarExcusa() {
+      p.textContent = generarExcusa();
+    }
+
+    window.onload = actualizarExcusa;
+    btn.onclick = actualizarExcusa;
+  </script>
+</body>
+</html>
